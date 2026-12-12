@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Documentation
+
+- README: PyPI, Python, CI and license badges, a related-packages table and PyPI install commands.
+
 ## [0.1.1] - 2026-12-12
 
 - Correlation estimates carry member identities and flag constant calibration errors.

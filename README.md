@@ -1,5 +1,7 @@
 # duens
 
+[![PyPI](https://img.shields.io/pypi/v/duens)](https://pypi.org/project/duens/) [![Python](https://img.shields.io/pypi/pyversions/duens)](https://pypi.org/project/duens/) [![CI](https://github.com/CHML-real/duens/actions/workflows/ci.yml/badge.svg)](https://github.com/CHML-real/duens/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Dual ensembles for generative systems. Combine generators and ontologies, estimate the
 correlation of member errors on labelled calibration items, and keep alternative answers
 as hypotheses for independent verification.
@@ -66,6 +68,17 @@ correct tied leaders separately from unique winners and minority-only answers.
 For strict role checks, declare a canonical `backend_id` on each role object and
 a `family` on generators and evaluators. Reuse a backend ID for wrappers for the
 same backend. These checks rely on caller-provided identities.
+
+## Related packages
+
+| Package | Role |
+| --- | --- |
+| [epistemic-space](https://pypi.org/project/epistemic-space/) | shared types: predictive simplex, partition lattice, prompt lattice, five-axis outcome, cost ledger |
+| [kledger](https://pypi.org/project/kledger/) | two-store knowledge ledger with an append-only event log |
+| [epistemic-gate](https://pypi.org/project/epistemic-gate/) | validity gate, efficiency frontier and ontology gate on a MAPIE backend |
+| **duens** (this package) | dual ensembles, error-correlation estimates and minority hypotheses |
+| [leapsim](https://pypi.org/project/leapsim/) | simulation testbed built on the four packages above |
+| [leapsim-bench](https://github.com/CHML-real/leapsim-bench) | benchmark runs and result files (GitHub only) |
 
 ## Contributors
 
