@@ -7,7 +7,13 @@ Contributors
 Claude (Anthropic)                                  co-author
 """
 
-from .aggregate import Aggregator, MinorityHypothesis, MinorityRegistry, correlation_weights
+from .aggregate import (
+    AggregationResult,
+    Aggregator,
+    MinorityHypothesis,
+    MinorityRegistry,
+    correlation_weights,
+)
 from .matrix import CorrelationEstimate, EnsembleMatrix, effective_n, estimate_correlation
 from .roles import Critic, Evaluator, Generator, RoleConflict, check_separation
 
@@ -15,6 +21,7 @@ __version__ = "0.1.0"
 __author__ = "Chaemun Lee"
 
 __all__ = [
+    "AggregationResult",
     "Aggregator",
     "CorrelationEstimate",
     "Critic",

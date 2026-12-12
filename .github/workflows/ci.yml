@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
+      - run: pip install "kledger @ git+https://github.com/CHML-real/kledger.git@a8e1743fdb756f21357fe7ffc6efffc356f488b1"
       - run: ruff check src tests
       - run: mypy src
       - run: pytest -q

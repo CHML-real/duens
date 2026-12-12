@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Correlation estimates carry member identities and flag constant calibration errors.
+- Aggregation results preserve tied leaders and carry vote counts into batch-scoped hypothesis tracking.
+- Reject invalid vote inputs, duplicate member pairs, and missing or shared identities in strict role checks.
+- Document installation from GitHub while there is no public package distribution.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

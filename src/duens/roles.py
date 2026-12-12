@@ -31,18 +31,17 @@ class RoleConflict(ValueError):
     """The same object (or the same declared model family) holds two roles."""
 
 
-def _family(obj: Any) -> Any:
-    return getattr(obj, "family", None)
-
-
 def check_separation(generators: Sequence[Any], critics: Sequence[Any], evaluators: Sequence[Any],
                      strict_family: bool = False) -> None:
     """Raise RoleConflict if an object appears in two roles, or an object lacks its
-    role's method. With strict_family=True, an evaluator may not share a declared
-    `family` attribute with any generator (e.g. the same base model)."""
+    role's method. Identical declared `backend_id` values are prohibited across roles.
+    Strict mode requires declared backend IDs when multiple roles are present.
+    It also requires distinct declared families between generators and evaluators."""
     roles = {"generator": (generators, "generate"), "critic": (critics, "score"),
              "evaluator": (evaluators, "verify")}
     seen: dict[int, str] = {}
+    backends: dict[str, str] = {}
+    require_backend = strict_family and sum(bool(objects) for objects, _ in roles.values()) > 1
     for role, (objs, method) in roles.items():
         for o in objs:
             if not callable(getattr(o, method, None)):
@@ -50,8 +49,25 @@ def check_separation(generators: Sequence[Any], critics: Sequence[Any], evaluato
             if id(o) in seen and seen[id(o)] != role:
                 raise RoleConflict(f"{o!r} is both {seen[id(o)]} and {role}")
             seen[id(o)] = role
-    if strict_family:
-        gen_fams = {_family(g) for g in generators} - {None}
-        for e in evaluators:
-            if _family(e) in gen_fams:
-                raise RoleConflict(f"evaluator {e!r} shares family {_family(e)!r} with a generator")
+            backend = getattr(o, "backend_id", None)
+            if backend is None and require_backend:
+                raise RoleConflict(f"{o!r} must declare a backend_id for strict separation")
+            if backend is not None:
+                if not isinstance(backend, str) or not backend.strip():
+                    raise RoleConflict("backend_id must be a non-empty string")
+                previous = backends.setdefault(backend.strip(), role)
+                if previous != role:
+                    raise RoleConflict(f"backend {backend!r} is used for both {previous} and {role}")
+    if strict_family and generators and evaluators:
+        gen_fams = {_declared_family(g) for g in generators}
+        for evaluator in evaluators:
+            family = _declared_family(evaluator)
+            if family in gen_fams:
+                raise RoleConflict(f"evaluator {evaluator!r} shares family {family!r} with a generator")
+
+
+def _declared_family(obj: Any) -> str:
+    family = getattr(obj, "family", None)
+    if not isinstance(family, str) or not family.strip():
+        raise RoleConflict(f"{obj!r} must declare a non-empty family for strict separation")
+    return family.strip().casefold()
