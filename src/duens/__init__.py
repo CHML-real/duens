@@ -17,7 +17,7 @@ from .aggregate import (
 from .matrix import CorrelationEstimate, EnsembleMatrix, effective_n, estimate_correlation
 from .roles import Critic, Evaluator, Generator, RoleConflict, check_separation
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = "Chaemun Lee"
 
 __all__ = [

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.1] - 2026-12-12
 
 - Correlation estimates carry member identities and flag constant calibration errors.
 - Aggregation results preserve tied leaders and carry vote counts into batch-scoped hypothesis tracking.

@@ -18,9 +18,8 @@ Only NumPy is required at runtime.
 ## Install
 
 ```bash
-pip install 'duens @ git+https://github.com/CHML-real/duens.git'
-# Optional ledger integration
-pip install 'kledger @ git+https://github.com/CHML-real/kledger.git'
+pip install duens
+pip install 'duens[ledger]'   # optional kledger integration
 ```
 
 ## Quick start
