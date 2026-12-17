@@ -8,7 +8,7 @@ version = "0.1.1"
 description = "Dual ensembles for generative systems: generator x ontology answer matrices, error-correlation estimates and effective ensemble size, correlation-aware and ontology-stratified aggregation, minority-hypothesis preservation, role separation."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+license = "LicenseRef-CHML-Restricted"
 license-files = ["LICENSE"]
 authors = [{ name = "Chaemun Lee" }]
 keywords = ["ensemble", "correlated errors", "effective sample size", "aggregation", "minority", "llm", "hallucination"]
